@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AFRAS Admin Dashboard - Courses</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+        
+        .slide-over {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .slide-over.active {
+            transform: translateX(0);
+        }
+        .overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#773205",
+                        "background": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-container": "#fffbff",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface": "#0b1c30",
+                        "inverse-primary": "#b6c4ff",
+                        "secondary-fixed": "#e2dfff",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "tertiary-container": "#6e2c00",
+                        "outline-variant": "#c5c5d3",
+                        "secondary-container": "#645efb",
+                        "tertiary": "#4b1c00",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#0f0069",
+                        "on-primary-fixed": "#00164e",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1e3a8a",
+                        "on-primary-container": "#90a8ff",
+                        "secondary": "#4b41e1",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#4059aa",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "primary": "#00236f",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "outline": "#757682",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-surface-variant": "#444651",
+                        "on-tertiary-container": "#f39461",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb691"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.8px", /* Overridden by brand 8px in guide */
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "3xl": "64px",
+                        "sm": "8px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "mono-sm": ["JetBrains Mono"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "mono-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-surface overflow-x-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-on-background flex flex-col py-lg border-r border-outline-variant/10 z-50">
+<div class="px-6 mb-xl flex items-center gap-3">
+<span class="font-headline-lg text-headline-lg font-bold text-white">AFRAS</span>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-3">how_to_reg</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="bg-primary-container/30 text-white border-l-[3px] border-secondary flex items-center px-6 py-4 transition-all" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-3">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-label-md text-label-md">System Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-white/10 pt-lg">
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-3">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Security Log</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-3">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="sticky top-0 right-0 z-40 ml-[280px] w-[calc(100%-280px)] h-16 bg-surface flex justify-between items-center px-lg border-b border-outline-variant">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary">Courses</h1>
+<div class="flex items-center gap-md">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-150 relative">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-150">
+<span class="material-symbols-outlined text-primary">help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<button class="flex items-center gap-2 px-3 py-1 rounded-lg hover:bg-surface-container-low transition-colors duration-150 focus:ring-2 focus:ring-secondary focus:outline-none">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrif_wF-MdHBrDbHDsfmSmyF5hZNmBuDb4eL2UiNxBftKWwknJeWYofFQtiAzgZvyy6c-aZ09yGZa2eVVH_jsW7yCLqRVOVIm9rxpVYAJYxnN8fqT2jfNPHihd8R_F5CXAID2nU6JFLNGKhTwkTpkUpyCWWovgtSM5lynFipnawSs9IQgOHbTfOSiaFkugERaYV7GWJss-ZMF7bNpGC7xCYmqT2UAtIGlvfgI-V3jErdtIsCxcBjwxboGfCt3rSRZZzs-HuEdPRdU"/>
+<span class="font-label-md text-label-md text-on-surface">Account</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] p-xl max-w-container-max mx-auto min-h-[calc(100vh-64px)]">
+<!-- Action Header -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-1">Academic Year 2024/25</p>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Course Management</h2>
+</div>
+<button class="flex items-center gap-2 bg-primary text-white px-lg py-3 rounded-lg font-label-md text-label-md hover:brightness-110 transition-all shadow-sm active:scale-95" onclick="toggleSlideOver(true)">
+<span class="material-symbols-outlined">add</span>
+                New Course
+            </button>
+</div>
+<!-- Course Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="bg-white rounded-lg border border-outline-variant p-lg hover:border-primary transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="mb-md">
+<span class="inline-block bg-primary-container/20 text-primary-container px-3 py-1 rounded-md font-mono-sm text-mono-sm font-bold">CS101</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs group-hover:text-primary transition-colors">Computer Science 101</h3>
+<div class="space-y-sm">
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">domain</span>
+                        Department of Technology
+                    </div>
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">person</span>
+                        Dr. Sarah Jenkins
+                    </div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex -space-x-2">
+<img alt="Student 1" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEH6wXm31q2bYIkQZXfZCLojhJTpctVqxvHnWbn6xL8jVFG35wqEaLzbeMVkhNuclUq9jV6qvCDw6vBwsuXeb4nbwRQxe-vTANL60tGr-oy_CO3cWSrgv-Xa4Bh1YXtJy2HOfmPG7QoXZFVH6j1t4xZe9jbe0qWOtDE9kRdIqy2DikZLSKmAzVzBHxGqVgVbo4JE_0_ewchmPrCojZV5a_bd0D7gMB432zYF23x2zKBlXtS4ieDwThCfjLW68yvKv7tHbbNTxqpfk"/>
+<img alt="Student 2" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCpxu-6XmZ8AIxbJUJR_WmTsAktcoI5gpyLaushoWht6-tyz2d4SigdRR3DwySNEby4QFaUgWZhdtBFfFr9JAUqmuWS35d42tpo9RVCd7qM-7OcTJR9URRxRXprVtO2vF7SfmSM9RK22LnZhosVRbRVsmbPy5i53eF58ea47irv8bRhvgj5Vq1OrwMBJRxERb9PhGqCNWYrP2hjupzEZQYaaYXP6t7thEm72x3Q_xapqtNkfTndwaBct8Cctzq61KzLJQO9AXTtiA"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm">+42</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Status</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white rounded-lg border border-outline-variant p-lg hover:border-primary transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="mb-md">
+<span class="inline-block bg-primary-container/20 text-primary-container px-3 py-1 rounded-md font-mono-sm text-mono-sm font-bold">MAT204</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs group-hover:text-primary transition-colors">Advanced Calculus</h3>
+<div class="space-y-sm">
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">domain</span>
+                        Mathematics Faculty
+                    </div>
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">person</span>
+                        Prof. Alan Turing
+                    </div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex -space-x-2">
+<img alt="Student" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjLu2tpA71oVZnVpet4UilTs4mUbEyAWagV8q5eWwUikLz7SnzwES6qxTpVhGTQVpAR-oNUB3kE_wIllRZAoND5LhfyKYEHY5dGT_JVDfSD_AQOQktjRJ2Xl1m0k5JzzWM6XIHQow8YFLvS53RD8O_O0_JUQ4jxCSXxL4m606c_oSAiWXHEZwWNqx9a-GOrugLhe3ujLi1ZsdFPZrl9jGXlU_3_gPxU6fjVebkfu78tqDSb2D-4S_FxjbF8sZrzgu0ECLA_65atNw"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm">+18</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Status</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white rounded-lg border border-outline-variant p-lg hover:border-primary transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="mb-md">
+<span class="inline-block bg-primary-container/20 text-primary-container px-3 py-1 rounded-md font-mono-sm text-mono-sm font-bold">BIO302</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs group-hover:text-primary transition-colors">Molecular Biology</h3>
+<div class="space-y-sm">
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">domain</span>
+                        Life Sciences
+                    </div>
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">person</span>
+                        Dr. Rosalind Franklin
+                    </div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex -space-x-2">
+<img alt="Student" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMZK0pXa_GQE2qDGKqBb-3VlxapNLfbKPwk_UI05Qxvf_GCAw2wbOsC_ibcp92OkeFUcjb1t7TYDt8NeCTCcZhyS7dXKEDsUG8XGmp4rkaRos7gjs-0jNyCple_H8YrTPdjiBNikay9kJ2kiFCa6IcUUY3MEOOzspR0gpj93cXmSNwbr3HU-l32oF5MqOfrX7iHZV9hOz84Qsdkt5t_wQqdrhi_DM2XorA6rdKkcxJ3JdGoD6nRXNbJ-PxoIiJiJpahkptTSOAFnc"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm">+29</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Inactive Status</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-white rounded-lg border border-outline-variant p-lg hover:border-primary transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="mb-md">
+<span class="inline-block bg-primary-container/20 text-primary-container px-3 py-1 rounded-md font-mono-sm text-mono-sm font-bold">PY101</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs group-hover:text-primary transition-colors">Quantum Mechanics</h3>
+<div class="space-y-sm">
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">domain</span>
+                        Physics Department
+                    </div>
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">person</span>
+                        Dr. Richard Feynman
+                    </div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex -space-x-2">
+<img alt="Student" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABT97O7VOqnlRn0YLfBIYJ9_wtgqGfzkSqqinwfrhA6-wNYFOOwiGFg--0a8W0WjvbsygO4vx4KcUjkJgOlyP0eV88tIZNMcwmKDmD6K0aRBLyMJIHqPtxgkOPXGJkjSPKkyaG9C8_ZILQR8A6639-aSIPHtBk8b1IoseYAuYbXYZtggGu0psSAW-llyF9FWHa1TJBRso532yDio24u184VhLDdK_MO0lQWs0ZixiZWB79FU38hhrhR3p3GKQz6hH4HI9pzINGeXU"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm">+12</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Status</span>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-white rounded-lg border border-outline-variant p-lg hover:border-primary transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="mb-md">
+<span class="inline-block bg-primary-container/20 text-primary-container px-3 py-1 rounded-md font-mono-sm text-mono-sm font-bold">HIS105</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs group-hover:text-primary transition-colors">Digital History</h3>
+<div class="space-y-sm">
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">domain</span>
+                        Humanities
+                    </div>
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">person</span>
+                        Prof. Mary Beard
+                    </div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex -space-x-2">
+<img alt="Student" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRbxmm_kOi8XGO3Cn0ZDrtlmxvIJXUz0EwBrzMphIvPzJtckwEWt63uC0IEHA0N7Pcra4-5CtPmzzV332V5712sCDvrMeZEKeqPWk17qYFSRF6R7KzVYeLFxiXVgpPEODEVh_WHtWhUzJOfdUDb7HVeesHdgfcyOeOITCnYVK_DtY2rB0vK5nKgY6K7qb9FGgCLwEkoZ5hY3Mzuhqgaispge5HNnnncj-swYH38WR08yWMgdLynbl4CDbC4AOygj0-weoRD9gDHxI"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm">+56</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Status</span>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-white rounded-lg border border-outline-variant p-lg hover:border-primary transition-colors group cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 p-lg">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="mb-md">
+<span class="inline-block bg-primary-container/20 text-primary-container px-3 py-1 rounded-md font-mono-sm text-mono-sm font-bold">DES201</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs group-hover:text-primary transition-colors">UI/UX Fundamentals</h3>
+<div class="space-y-sm">
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">domain</span>
+                        Design School
+                    </div>
+<div class="flex items-center text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-sm mr-2">person</span>
+                        Dieter Rams
+                    </div>
+</div>
+<div class="mt-lg pt-md border-t border-outline-variant/30 flex justify-between items-center">
+<div class="flex -space-x-2">
+<img alt="Student" class="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc4z1_G21rMCFNK-Y1seAoxyp-s3naykQV-i9uK-WS441C3jG3eCl5OkB5WTHux6UMAcF4kpnIDFGk-mIaGMDmnI4JopupdCdIyDn9RM64ycsd_ZKojFokip6kuK3Zp8P040PG4bS2jIE-Kd9kIfRsTrgxHo5zrtbt02I2fyEXCmkGYgewmPWL965byMnfxspmZ50m5R7CFPkUEH73izFmpiSCpexNA2XS3VnEiPyGnKVBqRjjtZ0hJRoH61X0sQqVMUUskfSFuOc"/>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center font-label-sm text-label-sm">+31</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Status</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Slide-over Overlay -->
+<div class="overlay fixed inset-0 bg-on-background/40 backdrop-blur-sm z-[60]" id="slide-overlay" onclick="toggleSlideOver(false)"></div>
+<!-- Slide-over Panel -->
+<div class="slide-over fixed right-0 top-0 h-full w-[480px] bg-white z-[70] shadow-2xl flex flex-col" id="slide-over">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Add New Course</h2>
+<p class="font-label-sm text-label-sm text-outline">Configure academic record and lecturer</p>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors" onclick="toggleSlideOver(false)">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="flex-1 overflow-y-auto p-lg space-y-lg">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Course Code</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:ring-2 focus:ring-secondary focus:outline-none focus:border-secondary transition-all" placeholder="e.g. CS101" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Course Title</label>
+<input class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:ring-2 focus:ring-secondary focus:outline-none focus:border-secondary transition-all" placeholder="e.g. Introduction to Programming" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Department</label>
+<select class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:ring-2 focus:ring-secondary focus:outline-none focus:border-secondary transition-all bg-white">
+<option disabled="" selected="">Select Department</option>
+<option>Department of Technology</option>
+<option>Mathematics Faculty</option>
+<option>Life Sciences</option>
+<option>Physics Department</option>
+<option>Humanities</option>
+<option>Design School</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Assign Lecturer</label>
+<select class="w-full px-4 py-3 rounded-lg border border-outline-variant focus:ring-2 focus:ring-secondary focus:outline-none focus:border-secondary transition-all bg-white">
+<option disabled="" selected="">Search &amp; Select Lecturer</option>
+<option>Dr. Sarah Jenkins</option>
+<option>Prof. Alan Turing</option>
+<option>Dr. Rosalind Franklin</option>
+<option>Dr. Richard Feynman</option>
+</select>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant border-dashed">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary">info</span>
+<span class="font-label-md text-label-md text-on-surface">Auto-Enrollment</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enabling this will automatically notify students in the selected department about this new course offering.</p>
+<div class="mt-4 flex items-center gap-2">
+<input class="rounded border-outline-variant text-primary focus:ring-primary h-5 w-5" id="auto_enroll" type="checkbox"/>
+<label class="font-label-md text-label-md text-on-surface" for="auto_enroll">Notify matching students</label>
+</div>
+</div>
+</form>
+<div class="p-lg border-t border-outline-variant bg-surface-bright flex gap-md">
+<button class="flex-1 px-lg py-3 rounded-lg border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" onclick="toggleSlideOver(false)">
+                Cancel
+            </button>
+<button class="flex-1 px-lg py-3 rounded-lg bg-primary text-white font-label-md text-label-md hover:brightness-110 shadow-sm transition-all active:scale-95">
+                Save Course
+            </button>
+</div>
+</div>
+<!-- Notification Toast (Hidden by default) -->
+<div class="fixed bottom-lg right-lg z-[100] bg-white border-l-4 border-secondary shadow-lg p-md rounded-lg flex items-center gap-lg translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toast">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Course Saved</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">The course has been successfully added to the registry.</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="hideToast()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<script>
+        function toggleSlideOver(show) {
+            const panel = document.getElementById('slide-over');
+            const overlay = document.getElementById('slide-overlay');
+            if (show) {
+                panel.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                panel.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Mock interaction for form submission
+        document.querySelector('#slide-over button.bg-primary').addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleSlideOver(false);
+            showToast();
+        });
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                hideToast();
+            }, 4000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }
+
+        // Handle active state indicator on cards
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', (e) => {
+                const card = e.target.closest('.relative.overflow-hidden');
+                const statusText = card.querySelector('.font-label-sm.text-on-surface-variant:last-child');
+                if (e.target.checked) {
+                    statusText.textContent = 'Active Status';
+                } else {
+                    statusText.textContent = 'Inactive Status';
+                }
+            });
+        });
+    </script>
+</body></html>

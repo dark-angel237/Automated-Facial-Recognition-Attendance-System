@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AFRAS Audit Log - Secure Administration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "on-tertiary-fixed-variant": "#773205",
+                "background": "#f8f9ff",
+                "on-background": "#0b1c30",
+                "on-secondary-container": "#fffbff",
+                "surface-dim": "#cbdbf5",
+                "on-surface": "#0b1c30",
+                "inverse-primary": "#b6c4ff",
+                "secondary-fixed": "#e2dfff",
+                "on-primary-fixed-variant": "#264191",
+                "on-error": "#ffffff",
+                "tertiary-fixed": "#ffdbcb",
+                "tertiary-container": "#6e2c00",
+                "outline-variant": "#c5c5d3",
+                "secondary-container": "#645efb",
+                "tertiary": "#4b1c00",
+                "inverse-surface": "#213145",
+                "on-tertiary-fixed": "#341100",
+                "surface-variant": "#d3e4fe",
+                "on-secondary-fixed": "#0f0069",
+                "on-primary-fixed": "#00164e",
+                "error-container": "#ffdad6",
+                "surface": "#f8f9ff",
+                "on-secondary-fixed-variant": "#3323cc",
+                "on-secondary": "#ffffff",
+                "primary-container": "#1e3a8a",
+                "on-primary-container": "#90a8ff",
+                "secondary": "#4b41e1",
+                "error": "#ba1a1a",
+                "on-primary": "#ffffff",
+                "surface-bright": "#f8f9ff",
+                "surface-tint": "#4059aa",
+                "surface-container-low": "#eff4ff",
+                "on-error-container": "#93000a",
+                "primary": "#00236f",
+                "surface-container": "#e5eeff",
+                "primary-fixed": "#dce1ff",
+                "surface-container-highest": "#d3e4fe",
+                "on-tertiary": "#ffffff",
+                "surface-container-high": "#dce9ff",
+                "outline": "#757682",
+                "secondary-fixed-dim": "#c3c0ff",
+                "on-surface-variant": "#444651",
+                "on-tertiary-container": "#f39461",
+                "inverse-on-surface": "#eaf1ff",
+                "primary-fixed-dim": "#b6c4ff",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-fixed-dim": "#ffb691"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "xl": "32px",
+                "3xl": "64px",
+                "sm": "8px",
+                "container-max": "1440px",
+                "base": "4px",
+                "xs": "4px",
+                "2xl": "48px",
+                "lg": "24px",
+                "md": "16px",
+                "gutter": "24px"
+              },
+              "fontFamily": {
+                "body-md": ["Inter"],
+                "label-md": ["Inter"],
+                "body-sm": ["Inter"],
+                "headline-md": ["Inter"],
+                "mono-sm": ["JetBrains Mono"],
+                "label-sm": ["Inter"],
+                "display-lg": ["Inter"],
+                "body-lg": ["Inter"],
+                "headline-lg": ["Inter"],
+                "headline-sm": ["Inter"]
+              },
+              "fontSize": {
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "mono-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .mono-font { font-family: 'JetBrains Mono', monospace; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Subtle watermark effect */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 8rem;
+            font-weight: 900;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-on-background dark:bg-on-background flex flex-col py-lg border-r border-outline-variant/10 z-50">
+<div class="px-6 mb-3xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-white tracking-tight">AFRAS</h1>
+<p class="text-surface-variant/50 font-label-sm text-label-sm uppercase tracking-widest mt-1">University Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="how_to_reg">how_to_reg</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="bg-primary-container/30 text-white border-l-[3px] border-secondary flex items-center px-6 py-4 transition-all scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-4 text-secondary" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Security Log</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">System Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-lg">
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-[280px] flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 right-0 z-40 w-full h-16 px-lg bg-surface border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-md">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Security Audit Logs</h2>
+<div class="h-4 w-[1px] bg-outline-variant mx-sm"></div>
+<span class="bg-primary-container/10 text-primary px-3 py-1 rounded-full font-label-sm text-label-sm border border-primary/20">
+                    READ-ONLY IMMUTABLE LEDGER
+                </span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-sm">
+<button class="p-2 hover:bg-surface-container-low rounded-lg transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-md cursor-pointer hover:bg-surface-container-low p-1 pr-3 rounded-lg transition-all group">
+<img alt="User Profile" class="w-8 h-8 rounded-full bg-surface-container-highest object-cover" data-alt="A clean, professional headshot of a software administrator in a corporate setting. The lighting is soft and neutral, conveying authority and technical expertise. The background is a blurred office environment with cool blue and grey tones consistent with a high-end tech platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtMwkR3lH6wvmku0S3hVBWgXvN8EENPaB052600-CwD2YvRRrhGnHH10teCKDYzAav-yrZstAUnmDFB1uTQCHYfYrHjfQ-wHvBjGJcaFBhtTQX-Xv7djv7y6xkmxFa3nzjQwcAHBDl6iOnVc7ZGRL8WtdTOQWu66NXH1ZcbM76iGfm9I_KAQ8qO-UgCMcfjN4lUjDxarAytOOVqe6AtCsAIJujWZL8qAsA9FcT6rR4YyY4Ut0NkEif6powNmLhu5pDaLElFbysmmg"/>
+<span class="font-label-sm text-label-sm text-primary font-bold">Admin Portal</span>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-xl relative overflow-hidden">
+<div class="watermark">SECURE LOGS · INSERT ONLY</div>
+<!-- Filters Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md mb-xl flex flex-wrap items-center gap-lg relative z-10">
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-outline px-1">Date Range</label>
+<div class="flex items-center gap-sm bg-surface-container rounded-lg border border-outline-variant/30 px-3 py-2 cursor-pointer hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm text-body-sm">Oct 24, 2023 - Oct 31, 2023</span>
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-outline px-1">Action Type</label>
+<div class="flex items-center gap-sm bg-surface-container rounded-lg border border-outline-variant/30 px-3 py-2 cursor-pointer hover:border-primary/50 transition-all">
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="filter_list">filter_list</span>
+<span class="font-body-sm text-body-sm">All System Actions</span>
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs ml-auto">
+<label class="font-label-sm text-label-sm text-outline px-1">Integrity Hash</label>
+<div class="font-mono-sm text-mono-sm text-primary/60 bg-primary-container/5 px-3 py-2 rounded-lg border border-primary/10">
+                        SHA-256: 8f92c...e12a
+                    </div>
+</div>
+</div>
+<!-- Main Audit Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm relative z-10">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-md font-label-sm text-label-sm text-outline uppercase tracking-wider border-b border-outline-variant">Timestamp</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-outline uppercase tracking-wider border-b border-outline-variant">Actor</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-outline uppercase tracking-wider border-b border-outline-variant">Action</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-outline uppercase tracking-wider border-b border-outline-variant">Target</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-outline uppercase tracking-wider border-b border-outline-variant">Details</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-outline uppercase tracking-wider border-b border-outline-variant">IP Address</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md font-mono-sm text-mono-sm text-on-surface/80">2023-10-31 14:22:01.442</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Dr. Sarah Jenkins</span>
+<span class="text-[10px] bg-secondary-container/10 text-secondary border border-secondary/20 rounded px-1 w-fit mt-1">SUPER_ADMIN</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="font-body-sm text-body-sm font-medium text-primary">UPDATE_AUTH_CONFIG</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-outline">SYS_CONF</span>
+<span class="font-mono-sm text-mono-sm bg-surface-container-highest px-2 py-0.5 rounded border border-outline-variant">#992-X</span>
+</div>
+</td>
+<td class="px-lg py-md max-w-xs">
+<p class="font-body-sm text-body-sm truncate text-on-surface-variant">Modified facial recognition threshold from 0.92 to 0.95</p>
+</td>
+<td class="px-lg py-md font-mono-sm text-mono-sm text-outline">192.168.1.104</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md font-mono-sm text-mono-sm text-on-surface/80">2023-10-31 14:15:22.019</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Mark Thompson</span>
+<span class="text-[10px] bg-primary-container/10 text-primary border border-primary/20 rounded px-1 w-fit mt-1">LECTURER</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="font-body-sm text-body-sm font-medium text-primary">EXPORT_ATTENDANCE</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-outline">COURSE</span>
+<span class="font-mono-sm text-mono-sm bg-surface-container-highest px-2 py-0.5 rounded border border-outline-variant">CS-401</span>
+</div>
+</td>
+<td class="px-lg py-md max-w-xs">
+<p class="font-body-sm text-body-sm truncate text-on-surface-variant">Bulk export of October attendance logs (PDF)</p>
+</td>
+<td class="px-lg py-md font-mono-sm text-mono-sm text-outline">10.0.4.52</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md font-mono-sm text-mono-sm text-on-surface/80">2023-10-31 13:58:44.981</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Security Service</span>
+<span class="text-[10px] bg-tertiary-container/10 text-tertiary border border-tertiary/20 rounded px-1 w-fit mt-1">SERVICE_ACCOUNT</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="font-body-sm text-body-sm font-medium text-error">LOGIN_FAILURE</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-outline">USER</span>
+<span class="font-mono-sm text-mono-sm bg-surface-container-highest px-2 py-0.5 rounded border border-outline-variant">U-88219</span>
+</div>
+</td>
+<td class="px-lg py-md max-w-xs">
+<p class="font-body-sm text-body-sm truncate text-on-surface-variant">3 failed attempts detected; IP flagged for monitoring</p>
+</td>
+<td class="px-lg py-md font-mono-sm text-mono-sm text-outline">212.45.19.22</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md font-mono-sm text-mono-sm text-on-surface/80">2023-10-31 13:45:10.005</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">IT Helpdesk</span>
+<span class="text-[10px] bg-primary-container/10 text-primary border border-primary/20 rounded px-1 w-fit mt-1">SUPPORT</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="font-body-sm text-body-sm font-medium text-primary">USER_PWD_RESET</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-outline">USER</span>
+<span class="font-mono-sm text-mono-sm bg-surface-container-highest px-2 py-0.5 rounded border border-outline-variant">U-11202</span>
+</div>
+</td>
+<td class="px-lg py-md max-w-xs">
+<p class="font-body-sm text-body-sm truncate text-on-surface-variant">Manual password reset requested via phone verification</p>
+</td>
+<td class="px-lg py-md font-mono-sm text-mono-sm text-outline">192.168.1.15</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-lg py-md font-mono-sm text-mono-sm text-on-surface/80">2023-10-31 13:30:12.677</td>
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Dr. Sarah Jenkins</span>
+<span class="text-[10px] bg-secondary-container/10 text-secondary border border-secondary/20 rounded px-1 w-fit mt-1">SUPER_ADMIN</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="font-body-sm text-body-sm font-medium text-primary">DATA_WIPE_SCHEDULE</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-outline">DB_NODE</span>
+<span class="font-mono-sm text-mono-sm bg-surface-container-highest px-2 py-0.5 rounded border border-outline-variant">NODE-04</span>
+</div>
+</td>
+<td class="px-lg py-md max-w-xs">
+<p class="font-body-sm text-body-sm truncate text-on-surface-variant">Scheduled archival of 2022 attendance records</p>
+</td>
+<td class="px-lg py-md font-mono-sm text-mono-sm text-outline">192.168.1.104</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination/Status Footer -->
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-md">
+<span class="font-label-sm text-label-sm text-outline">Displaying 100 of 12,402 entries</span>
+<div class="flex items-center gap-sm">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="font-label-sm text-label-sm text-emerald-600">Database Synchronized</span>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-1 rounded hover:bg-surface-container-highest text-outline disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex gap-1">
+<span class="px-3 py-1 bg-primary text-white font-label-sm text-label-sm rounded">1</span>
+<span class="px-3 py-1 hover:bg-surface-container-highest font-label-sm text-label-sm rounded cursor-pointer">2</span>
+<span class="px-3 py-1 hover:bg-surface-container-highest font-label-sm text-label-sm rounded cursor-pointer">3</span>
+<span class="px-3 py-1 text-outline font-label-sm text-label-sm">...</span>
+<span class="px-3 py-1 hover:bg-surface-container-highest font-label-sm text-label-sm rounded cursor-pointer">125</span>
+</div>
+<button class="p-1 rounded hover:bg-surface-container-highest text-outline">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Compliance Info -->
+<div class="mt-xl flex flex-col md:flex-row justify-between items-center gap-md text-outline">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span class="font-label-sm text-label-sm">Data encrypted with AES-256-GCM. Log chain verified via blockchain anchor.</span>
+</div>
+<div class="font-mono-sm text-mono-sm opacity-50">
+                    SESS_ID: 0x92f...a10
+                </div>
+</div>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        // Simple search highlighting simulation
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'scale(1.002)';
+                row.style.zIndex = '20';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'scale(1)';
+                row.style.zIndex = '10';
+            });
+        });
+
+        // Watermark subtle animation
+        let hue = 0;
+        setInterval(() => {
+            hue = (hue + 1) % 360;
+            const watermarks = document.querySelectorAll('.watermark');
+            watermarks.forEach(wm => {
+                // Keep it extremely subtle
+            });
+        }, 100);
+    </script>
+</body></html>

@@ -1,0 +1,48 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# Databases, indexes, generated media, and logs
+data/
+!data/.gitkeep
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.mp4
+*.avi
+*.h264.mp4
+*.bin
+*.bin.ids
+
+# Local tooling
+.claude/
+.qodo/
+.agents/
+.codex/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp

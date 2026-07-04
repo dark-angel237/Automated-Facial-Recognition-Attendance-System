@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AFRAS Student Portal - AI Ethics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .progress-bar-glow {
+            box-shadow: 0 0 15px rgba(243, 148, 97, 0.3);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5c5d3;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#773205",
+                        "background": "#f8f9ff",
+                        "on-background": "#0b1c30",
+                        "on-secondary-container": "#fffbff",
+                        "surface-dim": "#cbdbf5",
+                        "on-surface": "#0b1c30",
+                        "inverse-primary": "#b6c4ff",
+                        "secondary-fixed": "#e2dfff",
+                        "on-primary-fixed-variant": "#264191",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbcb",
+                        "tertiary-container": "#6e2c00",
+                        "outline-variant": "#c5c5d3",
+                        "secondary-container": "#645efb",
+                        "tertiary": "#4b1c00",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed": "#341100",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#0f0069",
+                        "on-primary-fixed": "#00164e",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1e3a8a",
+                        "on-primary-container": "#90a8ff",
+                        "secondary": "#4b41e1",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-tint": "#4059aa",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "primary": "#00236f",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "outline": "#757682",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "on-surface-variant": "#444651",
+                        "on-tertiary-container": "#f39461",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb691"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "3xl": "64px",
+                        "sm": "8px",
+                        "container-max": "1440px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "mono-sm": ["JetBrains Mono"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "mono-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Sidebar (Shared Component JSON Mapping) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-on-background flex flex-col py-lg border-r border-outline-variant/10">
+<div class="px-6 mb-3xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-white tracking-tight">AFRAS</h1>
+<p class="text-surface-variant/50 font-label-sm text-label-sm uppercase tracking-widest mt-1">University Portal</p>
+</div>
+<nav class="flex-1 flex flex-col space-y-1">
+<!-- Dashboard -->
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Attendance -->
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="how_to_reg">how_to_reg</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<!-- Students -->
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<!-- Courses (ACTIVE) -->
+<a class="bg-primary-container/30 text-white border-l-[3px] border-secondary flex items-center px-6 py-4 transition-all scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<!-- Reports -->
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<!-- System Settings -->
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">System Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-2 space-y-1">
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Security Log</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-[280px] h-screen overflow-y-auto flex flex-col relative">
+<!-- TopAppBar (Shared Component JSON Mapping) -->
+<header class="sticky top-0 z-40 bg-surface flex justify-between items-center h-16 px-lg border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">AFRAS</span>
+<div class="h-4 w-px bg-outline-variant mx-2"></div>
+<h2 class="font-label-md text-label-md text-on-surface-variant">CS101 - AI Ethics</h2>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full relative">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-low transition-colors rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="help">help</span>
+</button>
+<div class="flex items-center gap-sm pl-4 ml-2 border-l border-outline-variant">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A professional headshot of a young male student with a focused and friendly expression, wearing a minimalist white shirt against a soft, out-of-focus academic library background. The lighting is bright and natural, consistent with a clean and professional university portal aesthetic. The image is crisp and high-quality, reinforcing a modern SaaS interface feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgW7TR52zsiKLaTtdHg-hyWR5s37ylxrm4qgLEqqx1eTEE2ciRFrvAcICzvabTCfPDfQxCC6BEJ6FjcQjxRNvQORNE7wD6yK6RSrqkFbKUzaOFvNUuMJK4qmjHxmSjV57fFTfVBMLjgg2n6ngiq-zQFXDU08oA1y8Fuf0TLJjsr14-JjlPJxB3l6KJoijySWJ5f9y-4aw41DtHVdPD6PnFcrmNSP5P1INVC6dvDoLeL6pb-9JKkrXMpEG1rnJZxX10aZBXtHD9yw4"/>
+<span class="font-label-md text-label-md text-primary font-bold">Account</span>
+</div>
+</div>
+</header>
+<!-- Warning Banner -->
+<div class="bg-error text-on-error px-xl py-3 flex items-center gap-md animate-pulse">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-label-md text-label-md font-bold">Your attendance is below the minimum required threshold of 80%. Immediate action required.</span>
+</div>
+<!-- Content Canvas -->
+<div class="p-xl max-w-container-max mx-auto w-full space-y-xl">
+<!-- Hero Stats Bento Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Main Summary Card -->
+<div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-xl flex flex-col justify-between shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Attendance Summary</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Course: CS101 - Introduction to AI Ethics and Safety</p>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-3 py-1 rounded-full uppercase tracking-wider">
+                            Critical Alert
+                        </div>
+</div>
+<div class="flex flex-col gap-md my-xl">
+<div class="flex justify-between items-end">
+<span class="font-display-lg text-display-lg text-primary tracking-tighter">70%</span>
+<span class="font-label-md text-label-md text-on-surface-variant pb-base">Goal: 80%</span>
+</div>
+<div class="w-full bg-surface-container-high h-4 rounded-full overflow-hidden">
+<div class="bg-on-tertiary-container h-full rounded-full transition-all duration-1000 progress-bar-glow" style="width: 70%;"></div>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-md mt-md">
+<div class="p-md rounded-lg bg-surface-container-low border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">40</p>
+</div>
+<div class="p-md rounded-lg bg-surface-container-low border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Present</p>
+<p class="font-headline-sm text-headline-sm text-primary">32</p>
+</div>
+<div class="p-md rounded-lg bg-surface-container-low border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Late</p>
+<p class="font-headline-sm text-headline-sm text-on-tertiary-container">4</p>
+</div>
+<div class="p-md rounded-lg bg-surface-container-low border border-outline-variant/30 border-l-2 border-l-error">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Absent</p>
+<p class="font-headline-sm text-headline-sm text-error">4</p>
+</div>
+</div>
+</div>
+<!-- Instructor Card -->
+<div class="bg-primary text-on-primary rounded-xl p-xl flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-headline-sm text-headline-sm mb-md">Course Instructor</h4>
+<div class="flex items-center gap-md mt-md">
+<img alt="Instructor" class="w-16 h-16 rounded-lg object-cover border-2 border-white/20 shadow-lg" data-alt="A professional portrait of a female university professor with a warm, intelligent smile, set against a high-end, blurred architectural background of a modern glass campus building. The lighting is cinematic with soft highlights, creating a sense of authority and approachability. The overall aesthetic is clean, academic, and premium, matching a corporate modernism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3v9XG8hxLL2AZVIBwSC15V7708-u9Q5BgpQnHuMDQ3aK2m__2EykGpfQyg_lOtd7WnPn6IhnfJYf_WT15jd-ORRXo34AKgzG1p_aC_4FR4gxIs4FA3mzhgIZ7YS8pUjVN0Zzqap8W0i7bIvos2_VNMX3fYEnd7UbI0iIPraFptsZZKM4RQ55NPwyEsF1zFy5rK9eJNKLlU8UBQTgY2rY3M7AcbNNAbDemc6_TyfvFlX6eatUZby1xrgQAd0Bc6rR8bl2iWmyzixA"/>
+<div>
+<p class="font-label-md text-label-md font-bold">Dr. Elena Rodriguez</p>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">Ethics &amp; Philosophy Lead</p>
+</div>
+</div>
+</div>
+<div class="relative z-10 pt-lg">
+<button class="w-full bg-white text-primary font-label-md text-label-md py-3 rounded-lg hover:bg-primary-fixed transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+                            Request Meeting
+                        </button>
+</div>
+<!-- Abstract Background Pattern -->
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-secondary opacity-10 rounded-full blur-3xl"></div>
+</div>
+</div>
+<!-- Attendance History Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="px-xl py-lg border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Attendance History</h3>
+<div class="flex gap-sm">
+<button class="px-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm flex items-center gap-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+<button class="px-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-label-sm text-label-sm flex items-center gap-sm hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                            Export CSV
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-xl py-md font-label-sm text-label-sm text-on-surface-variant">STATUS</th>
+<th class="px-xl py-md font-label-sm text-label-sm text-on-surface-variant">DATE</th>
+<th class="px-xl py-md font-label-sm text-label-sm text-on-surface-variant">TIME RECORDED</th>
+<th class="px-xl py-md font-label-sm text-label-sm text-on-surface-variant">LOCATION</th>
+<th class="px-xl py-md font-label-sm text-label-sm text-on-surface-variant">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Entry 1: Absent -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-xl py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</div>
+<span class="font-label-md text-label-md text-error font-bold">Absent</span>
+</div>
+</td>
+<td class="px-xl py-lg font-body-md text-body-md text-on-surface">Oct 24, 2023</td>
+<td class="px-xl py-lg font-mono-sm text-mono-sm text-on-surface-variant">-- : --</td>
+<td class="px-xl py-lg font-body-md text-body-md text-on-surface-variant">Main Hall B</td>
+<td class="px-xl py-lg">
+<button class="text-secondary font-label-sm text-label-sm hover:underline">Submit Appeal</button>
+</td>
+</tr>
+<!-- Entry 2: Present -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-xl py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="check" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<span class="font-label-md text-label-md text-secondary font-bold">Present</span>
+</div>
+</td>
+<td class="px-xl py-lg font-body-md text-body-md text-on-surface">Oct 22, 2023</td>
+<td class="px-xl py-lg font-mono-sm text-mono-sm text-on-surface-variant">09:02 AM</td>
+<td class="px-xl py-lg font-body-md text-body-md text-on-surface-variant">Seminar Room 4</td>
+<td class="px-xl py-lg">
+<span class="text-outline font-label-sm text-label-sm">Verified</span>
+</td>
+</tr>
+<!-- Entry 3: Late -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-xl py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed-dim/20 flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+</div>
+<span class="font-label-md text-label-md text-on-tertiary-container font-bold">Late</span>
+</div>
+</td>
+<td class="px-xl py-lg font-body-md text-body-md text-on-surface">Oct 19, 2023</td>
+<td class="px-xl py-lg font-mono-sm text-mono-sm text-on-surface-variant">09:18 AM</td>
+<td class="px-xl py-lg font-body-md text-body-md text-on-surface-variant">Main Hall B</td>
+<td class="px-xl py-lg">
+<span class="text-outline font-label-sm text-label-sm">System Flag</span>
+</td>
+</tr>
+<!-- Entry 4: Present -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-xl py-lg">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="check" style="font-variation-settings: 'wght' 700;">check</span>
+</div>
+<span class="font-label-md text-label-md text-secondary font-bold">Present</span>
+</div>
+</td>
+<td class="px-xl py-lg font-body-md text-body-md text-on-surface">Oct 17, 2023</td>
+<td class="px-xl py-lg font-mono-sm text-mono-sm text-on-surface-variant">08:58 AM</td>
+<td class="px-xl py-lg font-body-md text-body-md text-on-surface-variant">Main Hall B</td>
+<td class="px-xl py-lg">
+<span class="text-outline font-label-sm text-label-sm">Verified</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg bg-surface-container-low border-t border-outline-variant flex justify-center">
+<button class="text-primary font-label-md text-label-md hover:bg-primary/5 px-6 py-2 rounded-lg transition-colors flex items-center gap-sm">
+                        Load More History
+                        <span class="material-symbols-outlined text-[18px]" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Float Notification (Micro-interaction Toast) -->
+<div class="fixed bottom-lg right-lg bg-surface-container-lowest border-l-4 border-secondary shadow-xl p-lg rounded-lg flex items-center gap-md translate-y-24 opacity-0 transition-all duration-500 ease-out z-50" id="toast">
+<span class="material-symbols-outlined text-secondary" data-icon="info" style="font-variation-settings: 'FILL' 1;">info</span>
+<div>
+<p class="font-label-md text-label-md font-bold text-on-surface">Academic Support</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">A session for CS101 is starting in 15 minutes.</p>
+</div>
+<button class="ml-4 text-outline-variant hover:text-on-surface" onclick="hideToast()">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+</main>
+<script>
+        // Micro-interaction: Toast entry
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-24', 'opacity-0');
+            }, 2000);
+        });
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('translate-y-24', 'opacity-0');
+        }
+
+        // Active Navigation Logic (Handled via HTML state, but adding a listener for demo feel)
+        document.querySelectorAll('aside nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                // In a real app this would route, here we just show an interaction
+                console.log('Navigating to:', link.querySelector('span:last-child').textContent);
+            });
+        });
+    </script>
+</body></html>

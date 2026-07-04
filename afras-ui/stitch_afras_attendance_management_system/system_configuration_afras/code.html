@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AFRAS Admin Dashboard - System Config</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#773205",
+                    "background": "#f8f9ff",
+                    "on-background": "#0b1c30",
+                    "on-secondary-container": "#fffbff",
+                    "surface-dim": "#cbdbf5",
+                    "on-surface": "#0b1c30",
+                    "inverse-primary": "#b6c4ff",
+                    "secondary-fixed": "#e2dfff",
+                    "on-primary-fixed-variant": "#264191",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffdbcb",
+                    "tertiary-container": "#6e2c00",
+                    "outline-variant": "#c5c5d3",
+                    "secondary-container": "#645efb",
+                    "tertiary": "#4b1c00",
+                    "inverse-surface": "#213145",
+                    "on-tertiary-fixed": "#341100",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary-fixed": "#0f0069",
+                    "on-primary-fixed": "#00164e",
+                    "error-container": "#ffdad6",
+                    "surface": "#f8f9ff",
+                    "on-secondary-fixed-variant": "#3323cc",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#1e3a8a",
+                    "on-primary-container": "#90a8ff",
+                    "secondary": "#4b41e1",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-tint": "#4059aa",
+                    "surface-container-low": "#eff4ff",
+                    "on-error-container": "#93000a",
+                    "primary": "#00236f",
+                    "surface-container": "#e5eeff",
+                    "primary-fixed": "#dce1ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#dce9ff",
+                    "outline": "#757682",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "on-surface-variant": "#444651",
+                    "on-tertiary-container": "#f39461",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb691"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "3xl": "64px",
+                    "sm": "8px",
+                    "container-max": "1440px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "2xl": "48px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "mono-sm": ["JetBrains Mono"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "mono-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .config-row:focus-within .save-button {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-on-background flex flex-col py-lg border-r border-outline-variant/10">
+<div class="px-6 mb-3xl">
+<h1 class="font-headline-lg text-headline-lg font-bold text-white tracking-tight">AFRAS</h1>
+<p class="text-surface-variant/50 font-label-sm text-label-sm uppercase tracking-widest mt-1">University Portal</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Logic: System Settings is the current page -->
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="how_to_reg">how_to_reg</span>
+<span class="font-label-md text-label-md">Attendance</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Students</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="school">school</span>
+<span class="font-label-md text-label-md">Courses</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="assessment">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="bg-primary-container/30 text-white border-l-[3px] border-secondary flex items-center px-6 py-4 transition-all scale-[0.98]" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">System Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/10 pt-lg space-y-1">
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-label-md text-label-md">Security Log</span>
+</a>
+<a class="text-surface-variant/70 hover:text-white flex items-center px-6 py-4 transition-all hover:bg-primary-container/10" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface flex justify-between items-center h-16 px-lg border-b border-outline-variant">
+<div class="flex items-center space-x-md">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">System Configuration</h2>
+</div>
+<div class="flex items-center space-x-lg">
+<div class="flex items-center space-x-md text-on-surface-variant">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors focus:ring-2 focus:ring-secondary focus:outline-none">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors focus:ring-2 focus:ring-secondary focus:outline-none">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<button class="flex items-center space-x-sm font-label-sm text-label-sm text-primary font-bold hover:bg-surface-container-low px-sm py-xs rounded-lg transition-all focus:ring-2 focus:ring-secondary">
+<span>Account</span>
+<img alt="User Profile" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClX06wyjCUrNmyy8GThiflLqWWJoC-FeLidDDuzwcgkoPmdn812Iua0nMbY7FLs050RvPA1JrXir8fbDkOfMwRYNM_iipGC4k9qw482y7TzN3_i4CSRJyal6GFoSqK5IjgV-9PoPXXM0E9i_32A104xIRCEnCsxzZ31_kit_s8kxJnMPI-CCkgOzCLVtXcD5TvUUjGnLGWTEuYJRCf4V9l6pfODukTwiJp0WJZzsa-IezEWacH1mv0TUrPVklIcRC8kKo_D-Yc9Mc"/>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-xl max-w-container-max mx-auto w-full">
+<!-- Header Section -->
+<div class="mb-2xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">Environment Variables</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global system configuration and API endpoint management.</p>
+</div>
+<!-- Bento Card for Config Editor -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="px-xl py-md bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Configuration Keys</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Values</span>
+</div>
+<div class="divide-y divide-outline-variant/40">
+<!-- Config Row 1 -->
+<div class="config-row flex items-center px-xl py-lg hover:bg-surface-container-lowest/50 transition-colors group">
+<div class="w-1/3">
+<code class="font-mono-sm text-mono-sm bg-surface-container-high px-2 py-1 rounded text-primary">API_ENDPOINT_PRIMARY</code>
+<p class="font-label-sm text-label-sm text-outline mt-2">Last updated: 12 Oct 2023, 14:32</p>
+</div>
+<div class="flex-1 flex items-center space-x-md">
+<input class="w-full bg-transparent border border-transparent hover:border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 rounded-lg py-2 px-3 font-body-md text-body-md transition-all outline-none" placeholder="Enter value..." type="text" value="https://api-v2.afras.edu/recognition"/>
+<button class="save-button opacity-0 -translate-x-2 pointer-events-none transition-all duration-200 flex items-center space-x-xs bg-primary text-white px-md py-2 rounded-lg font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span>Save</span>
+</button>
+</div>
+</div>
+<!-- Config Row 2 -->
+<div class="config-row flex items-center px-xl py-lg hover:bg-surface-container-lowest/50 transition-colors group">
+<div class="w-1/3">
+<code class="font-mono-sm text-mono-sm bg-surface-container-high px-2 py-1 rounded text-primary">RECOGNITION_THRESHOLD</code>
+<p class="font-label-sm text-label-sm text-outline mt-2">Last updated: 05 Nov 2023, 09:15</p>
+</div>
+<div class="flex-1 flex items-center space-x-md">
+<input class="w-full bg-transparent border border-transparent hover:border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 rounded-lg py-2 px-3 font-body-md text-body-md transition-all outline-none" placeholder="Enter value..." type="text" value="0.94"/>
+<button class="save-button opacity-0 -translate-x-2 pointer-events-none transition-all duration-200 flex items-center space-x-xs bg-primary text-white px-md py-2 rounded-lg font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span>Save</span>
+</button>
+</div>
+</div>
+<!-- Config Row 3 -->
+<div class="config-row flex items-center px-xl py-lg hover:bg-surface-container-lowest/50 transition-colors group">
+<div class="w-1/3">
+<code class="font-mono-sm text-mono-sm bg-surface-container-high px-2 py-1 rounded text-primary">SESSION_TIMEOUT_MS</code>
+<p class="font-label-sm text-label-sm text-outline mt-2">Last updated: 18 Nov 2023, 22:40</p>
+</div>
+<div class="flex-1 flex items-center space-x-md">
+<input class="w-full bg-transparent border border-transparent hover:border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 rounded-lg py-2 px-3 font-body-md text-body-md transition-all outline-none" placeholder="Enter value..." type="text" value="3600000"/>
+<button class="save-button opacity-0 -translate-x-2 pointer-events-none transition-all duration-200 flex items-center space-x-xs bg-primary text-white px-md py-2 rounded-lg font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span>Save</span>
+</button>
+</div>
+</div>
+<!-- Config Row 4 -->
+<div class="config-row flex items-center px-xl py-lg hover:bg-surface-container-lowest/50 transition-colors group">
+<div class="w-1/3">
+<code class="font-mono-sm text-mono-sm bg-surface-container-high px-2 py-1 rounded text-primary">DEBUG_LOG_LEVEL</code>
+<p class="font-label-sm text-label-sm text-outline mt-2">Last updated: 01 Dec 2023, 11:05</p>
+</div>
+<div class="flex-1 flex items-center space-x-md">
+<input class="w-full bg-transparent border border-transparent hover:border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 rounded-lg py-2 px-3 font-body-md text-body-md transition-all outline-none" placeholder="Enter value..." type="text" value="VERBOSE_WARN"/>
+<button class="save-button opacity-0 -translate-x-2 pointer-events-none transition-all duration-200 flex items-center space-x-xs bg-primary text-white px-md py-2 rounded-lg font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span>Save</span>
+</button>
+</div>
+</div>
+<!-- Config Row 5 -->
+<div class="config-row flex items-center px-xl py-lg hover:bg-surface-container-lowest/50 transition-colors group">
+<div class="w-1/3">
+<code class="font-mono-sm text-mono-sm bg-surface-container-high px-2 py-1 rounded text-primary">MAX_CONCURRENT_STREAMS</code>
+<p class="font-label-sm text-label-sm text-outline mt-2">Last updated: 14 Dec 2023, 16:22</p>
+</div>
+<div class="flex-1 flex items-center space-x-md">
+<input class="w-full bg-transparent border border-transparent hover:border-outline-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 rounded-lg py-2 px-3 font-body-md text-body-md transition-all outline-none" placeholder="Enter value..." type="text" value="64"/>
+<button class="save-button opacity-0 -translate-x-2 pointer-events-none transition-all duration-200 flex items-center space-x-xs bg-primary text-white px-md py-2 rounded-lg font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span>Save</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer of Editor -->
+<div class="px-xl py-md bg-surface-container-lowest border-t border-outline-variant/40 flex justify-end items-center">
+<p class="text-label-sm text-label-sm text-outline mr-xl italic">All changes are logged in the Security Audit log.</p>
+<button class="text-secondary font-label-md text-label-md font-bold px-md py-2 hover:bg-secondary-container/10 rounded-lg transition-colors">
+                        Add New Key
+                    </button>
+</div>
+</div>
+<!-- Additional Quick Stats (Bento Grid Style) -->
+<div class="mt-2xl grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant">
+<div class="flex items-center space-x-sm mb-md text-primary">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Active Env</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">Production_V4</div>
+<div class="mt-sm flex items-center text-on-tertiary-fixed-variant space-x-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span class="text-label-sm">System Healthy</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant">
+<div class="flex items-center space-x-sm mb-md text-secondary">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Last Sync</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">14m Ago</div>
+<div class="mt-sm flex items-center text-outline space-x-1">
+<span class="text-label-sm">Automatic sync enabled</span>
+</div>
+</div>
+<div class="bg-primary p-lg rounded-xl border border-primary-container relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center space-x-sm mb-md text-primary-fixed">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">System Lockdown</span>
+</div>
+<div class="font-headline-md text-headline-md text-white">Disabled</div>
+<button class="mt-md bg-white/10 hover:bg-white/20 text-white font-label-md text-label-md px-md py-2 rounded-lg border border-white/20 transition-all">
+                            Force Lockdown
+                        </button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        document.querySelectorAll('.save-button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('.material-symbols-outlined');
+                const text = this.querySelector('span:not(.material-symbols-outlined)');
+                
+                // Visual feedback for save
+                icon.innerText = 'check';
+                text.innerText = 'Saved';
+                this.classList.remove('bg-primary');
+                this.classList.add('bg-secondary');
+                
+                setTimeout(() => {
+                    icon.innerText = 'save';
+                    text.innerText = 'Save';
+                    this.classList.add('bg-primary');
+                    this.classList.remove('bg-secondary');
+                    // Force unfocus to hide button
+                    document.activeElement.blur();
+                }, 1500);
+            });
+        });
+    </script>
+</body></html>
